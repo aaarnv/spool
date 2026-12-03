@@ -1078,4 +1078,6 @@ if (process.argv.length <= 2) {
   }
 }
 
-program.parseAsync();
+const { friendlyExit } = await import(join(root, 'src/cli/friendlyExit.mjs'));
+process.on('uncaughtException', friendlyExit);
+program.parseAsync().catch(friendlyExit);
